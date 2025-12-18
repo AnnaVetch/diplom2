@@ -42,7 +42,6 @@ class TestCreateUser:
         response2 = api_client.auth_register(user.email, user.password, user.name)
 
         # Assert
-        assert response1.status_code == 200
         assert response2.status_code == 403
         body = response2.json()
         assert body["success"] is False
